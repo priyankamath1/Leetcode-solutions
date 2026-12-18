@@ -1,0 +1,62 @@
+LeetCode solution – Longest Valid Parentheses
+
+Problem Statement : Given a string containing only '(' and ')', find the length of the longest valid (well-formed) parentheses substring.
+
+Approach: Stack
+We use a Stack to store the indexes of parentheses.
+
+Algorithm
+1. Create a stack and push "-1" initially.
+2. Traverse the string character by character.
+3. If the character is "(", push its index into the stack.
+4. If the character is ")", pop the top element.
+5. If the stack becomes empty, push the current index.
+6. Otherwise, calculate the valid length using "i - stack.peek()".
+7. Update the maximum length.
+
+Java Code
+
+import java.util.*;
+
+class Solution {
+    public int longestValidParentheses(String s) {
+        Stack<Integer> stack = new Stack<>();
+        stack.push(-1);
+
+        int max = 0;
+
+        for (int i = 0; i < s.length(); i++) {
+            if (s.charAt(i) == '(') {
+                stack.push(i);
+            } else {
+                stack.pop();
+
+                if (stack.isEmpty()) {
+                    stack.push(i);
+                } else {
+                    max = Math.max(max, i - stack.peek());
+                }
+            }
+        }
+
+        return max;
+    }
+}
+
+Example
+
+Input:
+s = ")()())"
+
+Output:
+4
+
+Explanation:
+The longest valid parentheses substring is ""()()"", whose length is 4.
+
+Complexity Analysis
+- Time Complexity: O(n) – We traverse the string once.
+- Space Complexity: O(n) – Stack stores indexes.
+
+Conclusion
+The Stack approach efficiently finds the length of the longest valid parentheses substring in linear time.
