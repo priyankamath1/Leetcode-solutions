@@ -5,12 +5,7 @@ Approach: Iterative Linked List
 Problem
 Swap every two adjacent nodes in a linked list and return the modified list.
 
-Example
-Input: "1 → 2 → 3 → 4"
-Output: "2 → 1 → 4 → 3"
-
-solution
-
+code solution:
 class Solution {
     public ListNode swapPairs(ListNode head) {
 
@@ -34,7 +29,9 @@ class Solution {
         return dummy.next;
     }
 }
-
+Example
+Input: "1 → 2 → 3 → 4"
+Output: "2 → 1 → 4 → 3"
 
 Approach
 1. Create a dummy node before the head.
@@ -44,10 +41,8 @@ Approach
 5. Move "prev" forward and repeat until fewer than two nodes remain.
 
 Complexity Analysis
-
 - Time Complexity: O(n) – Each node is processed once.
 - Space Complexity: O(1) – Only a few extra pointers are used.
 
-Key Learning
-
+Key Learning:
 Learned how to swap adjacent nodes in a linked list by changing references without changing the node values.
