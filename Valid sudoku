@@ -39,7 +39,6 @@ class Solution {
 Approach
 
 Used HashSet to detect duplicate numbers in:
-
 - Rows
 - Columns
 - 3 × 3 boxes
@@ -52,21 +51,17 @@ Logic
 4. Check whether the keys already exist in HashSet.
 5. Return false if a duplicate is found.
 6. Otherwise, return true.
+
 Example 1
-
 Input: Valid Sudoku board.
-
 Output: "true"
-
 Explanation: No duplicate numbers are present in any row, column, or 3 × 3 box.
 
 Example 2
-
 Input: Sudoku board with duplicate number "5" in the first column.
-
 Output: "false"
-
 Explanation: Duplicate numbers are not allowed in the same column.
+
 Complexity
 
 - Time: O(1)
