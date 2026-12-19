@@ -1,1 +1,84 @@
 
+Leetcode solution -Valid Sudoku 
+
+Problem
+Determine whether a 9 × 9 Sudoku board is valid.
+
+java code -
+class Solution {
+    public boolean isValidSudoku(char[][] board) {
+
+        HashSet<String> set = new HashSet<>();
+
+        for (int i = 0; i < 9; i++) {
+            for (int j = 0; j < 9; j++) {
+
+                char num = board[i][j];
+
+                if (num == '.') {
+                    continue;
+                }
+
+                String row = num + " in row " + i;
+                String col = num + " in col " + j;
+                String box = num + " in box " 
+                    + (i / 3) + "-" + (j / 3);
+
+                if (!set.add(row) ||
+                    !set.add(col) ||
+                    !set.add(box)) {
+                    return false;
+                }
+            }
+        }
+
+        return true;
+    }
+}
+
+Approach
+
+Used HashSet to detect duplicate numbers in:
+
+- Rows
+- Columns
+- 3 × 3 boxes
+
+Logic
+
+1. Traverse every cell.
+2. Skip empty cells (".").
+3. Create unique keys for row, column and box.
+4. Check whether the keys already exist in HashSet.
+5. Return false if a duplicate is found.
+6. Otherwise, return true.
+Example 1
+
+Input: Valid Sudoku board.
+
+Output: "true"
+
+Explanation: No duplicate numbers are present in any row, column, or 3 × 3 box.
+
+Example 2
+
+Input: Sudoku board with duplicate number "5" in the first column.
+
+Output: "false"
+
+Explanation: Duplicate numbers are not allowed in the same column.
+Complexity
+
+- Time: O(1)
+- Space: O(1)
+
+Concepts Used
+
+- Java
+- HashSet
+- Nested Loops
+- Hashing
+
+Result
+
+Successfully checked whether the Sudoku board is valid.
